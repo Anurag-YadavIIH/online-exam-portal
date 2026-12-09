@@ -70,7 +70,9 @@ async def lifespan(app: FastAPI):
     task.cancel()
 
 
-app = FastAPI(title=f"{settings.ORG_NAME} Exam Portal", lifespan=lifespan)
+# No public API explorer (/docs, /redoc, /openapi.json): the site is for participants and admins only.
+app = FastAPI(title=f"{settings.ORG_NAME} Exam Portal", lifespan=lifespan,
+              docs_url=None, redoc_url=None, openapi_url=None)
 
 
 @app.exception_handler(ServiceError)
@@ -110,8 +112,8 @@ def register(req: RegisterRequest, response: Response):
 
 
 @app.post("/api/auth/login")
-def participant_login(req: LoginRequest, response: Response):
-    return auth.login(response, "participant", req.email, req.password)
+def participant_login(req: LoginRequest, request: Request, response: Response):
+    return auth.login(response, "participant", req.email, req.password, request.client.host if request.client else "-")
 
 
 @app.post("/api/auth/logout")
@@ -326,8 +328,8 @@ box-shadow:0 6px 30px #0001;text-align:center;max-width:460px}}.ok{{color:#1b8a4
 # ================================================================ admin
 
 @app.post("/api/admin/login")
-def admin_login(req: LoginRequest, response: Response):
-    return auth.login(response, "admin", req.email, req.password)
+def admin_login(req: LoginRequest, request: Request, response: Response):
+    return auth.login(response, "admin", req.email, req.password, request.client.host if request.client else "-")
 
 
 @app.post("/api/admin/logout")

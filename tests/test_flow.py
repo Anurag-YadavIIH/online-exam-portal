@@ -228,3 +228,18 @@ def test_marathi_name_certificate_is_shaped(admin):
     r = admin.post("/api/admin/exams/sample-ambedkar-quiz/resend-marathi-names").json()
     assert r["queued"] == 1
     wait_for_deliveries()
+
+
+def test_login_throttle_and_no_api_docs(admin):
+    from app import auth
+    auth._failures.clear()
+    c = TestClient(app)
+    for _ in range(auth.LOGIN_MAX_FAILURES):
+        assert c.post("/api/admin/login", json={"email": "admin@test.org", "password": "wrong"}).status_code == 401
+    r = c.post("/api/admin/login", json={"email": "admin@test.org", "password": "wrong"})
+    assert r.status_code == 429
+    # even the right password waits until the window passes
+    assert c.post("/api/admin/login", json={"email": "admin@test.org", "password": "x"}).status_code == 429
+    auth._failures.clear()
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert c.get(path).status_code == 404

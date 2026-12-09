@@ -1,8 +1,11 @@
 """Password hashing, login sessions and FastAPI dependencies for admins and participants."""
 import hashlib
 import hmac
+import logging
 import secrets
+import threading
 import time
+from collections import defaultdict, deque
 
 from fastapi import HTTPException, Request, Response
 
@@ -48,17 +51,65 @@ def create_user(conn, role: str, name: str, email: str, password: str, phone: st
     return cur.fetchone()[0]
 
 
+DEFAULT_ADMIN_PASSWORD = "ChangeMe@123"
+log = logging.getLogger("efh.auth")
+
+
 def ensure_bootstrap_admin() -> None:
     with session() as conn:
         if not conn.execute("SELECT 1 FROM users WHERE role='admin'").fetchone():
+            if settings.DATABASE_URL and settings.ADMIN_PASSWORD == DEFAULT_ADMIN_PASSWORD:
+                # Online (PostgreSQL) deployments must set their own ADMIN_PASSWORD: the default is public.
+                log.error("Not creating the first admin: set ADMIN_PASSWORD to your own strong password.")
+                return
             create_user(conn, "admin", settings.ADMIN_NAME, settings.ADMIN_EMAIL, settings.ADMIN_PASSWORD)
 
 
-def login(response: Response, role: str, email: str, password: str) -> dict:
+# Failed-login throttle: after LOGIN_MAX_FAILURES wrong passwords for one email from one address within
+# LOGIN_WINDOW_SECONDS, that pair is blocked until the window passes. A separate per-address cap stops
+# one machine guessing across many emails. In memory, so it resets on restart (fine for one server).
+LOGIN_MAX_FAILURES = 5
+LOGIN_MAX_FAILURES_PER_IP = 100  # generous: many phones on one mobile network can share an address
+LOGIN_WINDOW_SECONDS = 15 * 60
+_failures: dict = defaultdict(deque)
+_failures_lock = threading.Lock()
+
+
+def _recent(key, now):
+    q = _failures[key]
+    while q and q[0] < now - LOGIN_WINDOW_SECONDS:
+        q.popleft()
+    return q
+
+
+def _check_throttle(role: str, email: str, ip: str) -> None:
+    now = time.time()
+    with _failures_lock:
+        if len(_recent((role, email, ip), now)) >= LOGIN_MAX_FAILURES or \
+           len(_recent(("ip", ip), now)) >= LOGIN_MAX_FAILURES_PER_IP:
+            raise HTTPException(429, "Too many wrong attempts. Please wait 15 minutes and try again.")
+
+
+def _record_failure(role: str, email: str, ip: str) -> None:
+    now = time.time()
+    with _failures_lock:
+        _recent((role, email, ip), now).append(now)
+        _recent(("ip", ip), now).append(now)
+
+
+def _clear_failures(role: str, email: str, ip: str) -> None:
+    with _failures_lock:
+        _failures.pop((role, email, ip), None)
+
+
+def login(response: Response, role: str, email: str, password: str, ip: str = "-") -> dict:
+    _check_throttle(role, email, ip)
     with session() as conn:
         user = conn.execute("SELECT * FROM users WHERE role=? AND email=?", (role, email)).fetchone()
         if not user or not user["is_active"] or not verify_password(password, user["password_hash"]):
+            _record_failure(role, email, ip)
             raise HTTPException(401, "Wrong email or password")
+    _clear_failures(role, email, ip)
     return start_session(response, role, user)
 
 

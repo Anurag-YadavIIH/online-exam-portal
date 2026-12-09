@@ -6,7 +6,7 @@ A web app that runs timed multiple-choice quizzes in Marathi and English. It gra
 
 - **What:** an online exam portal with participant and admin logins, a running timer, auto-submit, results analysis, certificates and email.
 - **Why:** built for EduFellow Hub's quiz on Dr. Babasaheb Ambedkar (Mahaparinirvan Din, 6 December 2026), to replace a Google Form plus a separate timer tool.
-- **Result:** one app covers registration, the timed exam, grading, certificates, email and an end-of-exam report. Phone-first design. 10 automated tests pass, and a load test with 250 simulated participants ran with 0 errors.
+- **Result:** one app covers registration, the timed exam, grading, certificates, email and an end-of-exam report. Phone-first design. 11 automated tests pass, and a load test with 250 simulated participants ran with 0 errors.
 - **How:** the server owns the clock and keeps the answer key, so participants never receive correct answers before they submit. Answers autosave, and the server submits any attempt whose time has run out.
 - **Built with:** Python, FastAPI, SQLite or PostgreSQL, vanilla HTML/CSS/JavaScript, ReportLab, pypdf, openpyxl. Runs free on Render, Neon and Brevo.
 
@@ -62,9 +62,9 @@ In both cases the name and QR code are vector graphics and every font is embedde
 
 ## Why you can trust it
 
-- `tests/test_flow.py` runs 10 tests against the real app. They use SQLite by default; set `DATABASE_URL` to run them against PostgreSQL. They cover the full exam flow, no answer key sent to the browser, auto-submit of expired attempts using autosaved answers, answers sent after time is up being ignored, the window-switch limit, resuming an attempt, CSV uploads, the Excel report, re-grading after an answer-key fix, the Brevo email request, and Marathi names on certificates.
+- `tests/test_flow.py` runs 11 tests against the real app. They use SQLite by default; set `DATABASE_URL` to run them against PostgreSQL. They cover the full exam flow, no answer key sent to the browser, auto-submit of expired attempts using autosaved answers, answers sent after time is up being ignored, the window-switch limit, resuming an attempt, CSV uploads, the Excel report, re-grading after an answer-key fix, the Brevo email request, Marathi names on certificates, and the login limit.
 - The server decides the deadline. The browser timer only displays it and resyncs with the server on every save. A submit that arrives more than `GRACE_SECONDS` (default 15) after the deadline is ignored, and the last autosave counts.
-- Passwords are stored as PBKDF2-SHA256 hashes. Logins use HTTP-only cookies.
+- Passwords are stored as PBKDF2-SHA256 hashes. Logins use HTTP-only cookies. After 5 wrong passwords for one account from one address, logins for that pair pause for 15 minutes. The automatic API explorer (`/docs`) is switched off. An online deployment will not create its first admin with the default password from the code; set `ADMIN_PASSWORD`.
 - Load test (`scripts/loadtest.py`): 250 simulated phones registered, started the real 50-question exam, autosaved every 3 seconds for a minute (about six times the real pace), then all submitted at the same moment. Result: 0 errors out of about 6,000 requests, autosave p95 16 ms, submit p95 1.3 s, result page p95 0.9 s, all 250 result emails with certificates produced, peak memory 196 MB. This ran on a full CPU core against PostgreSQL. Render's free server has 0.1 CPU, so see the estimates under "Putting it online for free". The real exam is private, so the script now uses the sample quiz by default; set `LOADTEST_EXAM` to an exam id to test a different exam.
 
 ## Quick start (local)
