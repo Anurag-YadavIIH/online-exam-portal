@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16205a">
+  <title>EduFellow Hub · Exam Portal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">EH</div><span class="org">EduFellow Hub</span></div>
+    <div class="spacer"></div>
+    <span class="who" id="who"></span>
+    <button class="btn sm ghost hidden" id="logoutBtn" style="color:#fff;border-color:rgba(255,255,255,.35)" data-i18n="logout"></button>
+    <span id="langSlot"></span>
+  </header>
+
+  <!-- Logged-out view -->
+  <section id="authView" class="hidden">
+    <div class="hero">
+      <h1>जागर ज्ञानाचा</h1>
+      <p data-i18n="tagline"></p>
+    </div>
+    <div class="container narrow">
+      <div class="card">
+        <div class="tabs">
+          <button type="button" class="on" data-tab="login" data-i18n="login"></button>
+          <button type="button" data-tab="register" id="registerTab" data-i18n="register"></button>
+        </div>
+
+        <form id="loginForm" autocomplete="on">
+          <h2 data-i18n="login_title"></h2>
+          <label for="lEmail" data-i18n="email"></label>
+          <input id="lEmail" type="email" required autocomplete="email">
+          <label for="lPass" data-i18n="password"></label>
+          <input id="lPass" type="password" required autocomplete="current-password">
+          <div class="error hidden" id="loginErr"></div>
+          <button class="btn block" style="margin-top:18px" data-i18n="login"></button>
+          <p class="small muted" style="text-align:center"><a href="#" data-goto="register" data-i18n="no_account"></a></p>
+        </form>
+
+        <form id="registerForm" class="hidden" autocomplete="on">
+          <h2 data-i18n="register_title"></h2>
+          <label for="rName" data-i18n="name"></label>
+          <input id="rName" type="text" required minlength="2" maxlength="80" autocomplete="name">
+          <label for="rEmail" data-i18n="email"></label>
+          <input id="rEmail" type="email" required autocomplete="email">
+          <div class="row">
+            <div>
+              <label for="rPhone" data-i18n="phone"></label>
+              <input id="rPhone" type="tel" required pattern="\+?[0-9][0-9 \-]{8,15}" autocomplete="tel">
+            </div>
+            <div>
+              <label for="rQual" data-i18n="qualification"></label>
+              <select id="rQual" required></select>
+            </div>
+          </div>
+          <label for="rPass" data-i18n="password"></label>
+          <input id="rPass" type="password" required minlength="6" autocomplete="new-password" data-i18n-ph="password_hint">
+          <div class="error hidden" id="regErr"></div>
+          <button class="btn block" style="margin-top:18px" data-i18n="register"></button>
+          <p class="small muted" style="text-align:center"><a href="#" data-goto="login" data-i18n="have_account"></a></p>
+        </form>
+        <div class="notice hidden" id="regClosed" data-i18n="registration_closed"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logged-in dashboard -->
+  <section id="dashView" class="hidden">
+    <div class="container">
+      <h1 id="welcome"></h1>
+      <h2 style="font-size:20px;margin-top:20px" data-i18n="your_exams"></h2>
+      <div class="exam-grid" id="examGrid"></div>
+      <p class="muted hidden" id="noExams" data-i18n="no_exams"></p>
+    </div>
+  </section>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

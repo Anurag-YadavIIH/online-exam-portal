@@ -1,0 +1,259 @@
+{
+  "id": "sample-ambedkar-quiz",
+  "title": "जागर ज्ञानाचा (नमुना प्रश्नमंजुषा)",
+  "title_en": "Jagar Dnyanacha: Quiz on the Life and Work of Dr. Babasaheb Ambedkar",
+  "description": "डॉ. बाबासाहेब आंबेडकर यांच्या जीवनकार्यावर आधारित नमुना प्रश्नमंजुषा. प्रत्येक प्रश्नाला 1 गुण. चुकीच्या उत्तरासाठी गुण वजा होणार नाहीत.",
+  "description_en": "Sample quiz on the life and work of Dr. Babasaheb Ambedkar. 1 mark per question, no negative marking.",
+  "event_name": "Mahaparinirvan Din, 6 December 2026",
+  "duration_minutes": 15,
+  "pass_percent": 80,
+  "marks_correct": 1,
+  "marks_wrong": 0,
+  "shuffle_questions": true,
+  "shuffle_options": false,
+  "max_attempts": 0,
+  "max_tab_switches": 0,
+  "is_active": true,
+  "questions": [
+    {
+      "text": "डॉ. बाबासाहेब आंबेडकर यांचा जन्म कोठे झाला?",
+      "options": [
+        "महू (मध्य प्रदेश)",
+        "नागपूर",
+        "मुंबई",
+        "रत्नागिरी"
+      ],
+      "text_en": "Where was Dr. Babasaheb Ambedkar born?",
+      "options_en": [
+        "Mhow (Madhya Pradesh)",
+        "Nagpur",
+        "Mumbai",
+        "Ratnagiri"
+      ],
+      "answer": "A",
+      "topic": "जीवनपरिचय (Life)",
+      "explanation": "बाबासाहेबांचा जन्म 14 एप्रिल 1891 रोजी महू येथे झाला.",
+      "explanation_en": "He was born on 14 April 1891 at Mhow."
+    },
+    {
+      "text": "भारतीय संविधानाच्या मसुदा समितीचे अध्यक्ष कोण होते?",
+      "options": [
+        "डॉ. बाबासाहेब आंबेडकर",
+        "डॉ. राजेंद्र प्रसाद",
+        "पं. जवाहरलाल नेहरू",
+        "सरदार वल्लभभाई पटेल"
+      ],
+      "text_en": "Who was the chairman of the Drafting Committee of the Indian Constitution?",
+      "options_en": [
+        "Dr. B. R. Ambedkar",
+        "Dr. Rajendra Prasad",
+        "Jawaharlal Nehru",
+        "Sardar Vallabhbhai Patel"
+      ],
+      "answer": "A",
+      "topic": "संविधान (Constitution)",
+      "explanation": "29 ऑगस्ट 1947 रोजी बाबासाहेबांची मसुदा समितीच्या अध्यक्षपदी निवड झाली.",
+      "explanation_en": "Ambedkar was elected chairman of the Drafting Committee on 29 August 1947."
+    },
+    {
+      "text": "संविधान सभेने भारतीय संविधान कोणत्या दिवशी स्वीकारले?",
+      "options": [
+        "26 जानेवारी 1950",
+        "26 नोव्हेंबर 1949",
+        "15 ऑगस्ट 1947",
+        "9 डिसेंबर 1946"
+      ],
+      "text_en": "On which date did the Constituent Assembly adopt the Constitution of India?",
+      "options_en": [
+        "26 January 1950",
+        "26 November 1949",
+        "15 August 1947",
+        "9 December 1946"
+      ],
+      "answer": "B",
+      "topic": "संविधान (Constitution)",
+      "explanation": "26 नोव्हेंबर हा 'संविधान दिन' म्हणून साजरा केला जातो; संविधान 26 जानेवारी 1950 पासून लागू झाले.",
+      "explanation_en": "26 November is celebrated as Constitution Day; the Constitution came into force on 26 January 1950."
+    },
+    {
+      "text": "महाडचा चवदार तळे सत्याग्रह कोणत्या वर्षी झाला?",
+      "options": [
+        "1920",
+        "1927",
+        "1930",
+        "1935"
+      ],
+      "text_en": "In which year did the Mahad (Chavdar Tale) Satyagraha take place?",
+      "options_en": [
+        "1920",
+        "1927",
+        "1930",
+        "1935"
+      ],
+      "answer": "B",
+      "topic": "सामाजिक चळवळ (Movements)",
+      "explanation": "20 मार्च 1927 रोजी महाड येथे चवदार तळ्याचे पाणी पिऊन सत्याग्रह करण्यात आला.",
+      "explanation_en": "On 20 March 1927 Ambedkar led the satyagraha to drink water from the Chavdar Tale at Mahad."
+    },
+    {
+      "text": "बाबासाहेबांनी 1920 मध्ये कोणते पाक्षिक सुरू केले?",
+      "options": [
+        "मूकनायक",
+        "केसरी",
+        "सुधारक",
+        "दीनबंधू"
+      ],
+      "text_en": "Which fortnightly did Babasaheb start in 1920?",
+      "options_en": [
+        "Mooknayak",
+        "Kesari",
+        "Sudharak",
+        "Deenbandhu"
+      ],
+      "answer": "A",
+      "topic": "पत्रकारिता व विचार (Journalism & Ideas)",
+      "explanation": "'मूकनायक' 31 जानेवारी 1920 रोजी सुरू झाले.",
+      "explanation_en": "Mooknayak was launched on 31 January 1920."
+    },
+    {
+      "text": "बाबासाहेबांना 'भारतरत्न' हा सर्वोच्च नागरी सन्मान (मरणोत्तर) कोणत्या वर्षी देण्यात आला?",
+      "options": [
+        "1956",
+        "1972",
+        "1990",
+        "2000"
+      ],
+      "text_en": "In which year was Babasaheb posthumously awarded the Bharat Ratna?",
+      "options_en": [
+        "1956",
+        "1972",
+        "1990",
+        "2000"
+      ],
+      "answer": "C",
+      "topic": "जीवनपरिचय (Life)",
+      "explanation": "1990 मध्ये बाबासाहेबांना मरणोत्तर भारतरत्न देण्यात आले.",
+      "explanation_en": "He was awarded the Bharat Ratna posthumously in 1990."
+    },
+    {
+      "text": "14 ऑक्टोबर 1956 रोजी बाबासाहेबांनी बौद्ध धम्माची दीक्षा कोठे घेतली?",
+      "options": [
+        "नागपूर",
+        "पुणे",
+        "मुंबई",
+        "औरंगाबाद"
+      ],
+      "text_en": "Where did Babasaheb embrace Buddhism on 14 October 1956?",
+      "options_en": [
+        "Nagpur",
+        "Pune",
+        "Mumbai",
+        "Aurangabad"
+      ],
+      "answer": "A",
+      "topic": "जीवनपरिचय (Life)",
+      "explanation": "नागपूर येथील हे स्थळ आज 'दीक्षाभूमी' म्हणून ओळखले जाते.",
+      "explanation_en": "The site in Nagpur is now known as Deekshabhoomi."
+    },
+    {
+      "text": "बाबासाहेबांचे महापरिनिर्वाण कोणत्या दिवशी झाले?",
+      "options": [
+        "14 एप्रिल 1956",
+        "6 डिसेंबर 1956",
+        "26 नोव्हेंबर 1956",
+        "14 ऑक्टोबर 1956"
+      ],
+      "text_en": "On which date did Babasaheb attain Mahaparinirvan?",
+      "options_en": [
+        "14 April 1956",
+        "6 December 1956",
+        "26 November 1956",
+        "14 October 1956"
+      ],
+      "answer": "B",
+      "topic": "जीवनपरिचय (Life)",
+      "explanation": "6 डिसेंबर हा 'महापरिनिर्वाण दिन' म्हणून पाळला जातो.",
+      "explanation_en": "6 December is observed as Mahaparinirvan Din."
+    },
+    {
+      "text": "\"शिका, संघटित व्हा आणि संघर्ष करा\" हा संदेश कोणी दिला?",
+      "options": [
+        "डॉ. बाबासाहेब आंबेडकर",
+        "महात्मा जोतिराव फुले",
+        "राजर्षी शाहू महाराज",
+        "महात्मा गांधी"
+      ],
+      "text_en": "Who gave the message \"Educate, Organise, Agitate\"?",
+      "options_en": [
+        "Dr. B. R. Ambedkar",
+        "Mahatma Jyotirao Phule",
+        "Rajarshi Shahu Maharaj",
+        "Mahatma Gandhi"
+      ],
+      "answer": "A",
+      "topic": "पत्रकारिता व विचार (Journalism & Ideas)",
+      "explanation": "",
+      "explanation_en": ""
+    },
+    {
+      "text": "काळाराम मंदिर प्रवेश सत्याग्रह कोणत्या शहरात झाला?",
+      "options": [
+        "नाशिक",
+        "पुणे",
+        "पंढरपूर",
+        "कोल्हापूर"
+      ],
+      "text_en": "In which city did the Kalaram Temple entry satyagraha take place?",
+      "options_en": [
+        "Nashik",
+        "Pune",
+        "Pandharpur",
+        "Kolhapur"
+      ],
+      "answer": "A",
+      "topic": "सामाजिक चळवळ (Movements)",
+      "explanation": "हा सत्याग्रह 1930 मध्ये नाशिक येथे सुरू झाला.",
+      "explanation_en": "The satyagraha began at Nashik in 1930."
+    },
+    {
+      "text": "भारतीय संविधानातील कोणत्या कलमाने अस्पृश्यता नष्ट करण्यात आली?",
+      "options": [
+        "कलम 14",
+        "कलम 17",
+        "कलम 21",
+        "कलम 32"
+      ],
+      "text_en": "Which Article of the Constitution abolishes untouchability?",
+      "options_en": [
+        "Article 14",
+        "Article 17",
+        "Article 21",
+        "Article 32"
+      ],
+      "answer": "B",
+      "topic": "संविधान (Constitution)",
+      "explanation": "",
+      "explanation_en": ""
+    },
+    {
+      "text": "स्वतंत्र भारताच्या पहिल्या मंत्रिमंडळात बाबासाहेबांकडे कोणते खाते होते?",
+      "options": [
+        "कायदा (विधी)",
+        "अर्थ",
+        "शिक्षण",
+        "गृह"
+      ],
+      "text_en": "Which ministry did Babasaheb hold in independent India's first cabinet?",
+      "options_en": [
+        "Law",
+        "Finance",
+        "Education",
+        "Home"
+      ],
+      "answer": "A",
+      "topic": "संविधान (Constitution)",
+      "explanation": "बाबासाहेब स्वतंत्र भारताचे पहिले कायदा मंत्री होते.",
+      "explanation_en": "He was independent India's first Law Minister."
+    }
+  ]
+}

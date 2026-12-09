@@ -1,0 +1,36 @@
+# One-click setup on Render's free plan: Dashboard > New > Blueprint > pick this repository.
+# Secrets marked "sync: false" are asked for during setup.
+services:
+  - type: web
+    name: edufellow-exam
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL        # Neon connection string (postgresql://...sslmode=require)
+        sync: false
+      - key: BREVO_API_KEY       # Brevo > SMTP & API > API keys
+        sync: false
+      - key: SMTP_FROM           # the sender address you verified in Brevo
+        sync: false
+      - key: SMTP_FROM_NAME
+        value: EduFellow Hub
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BASE_URL            # https://<your-service>.onrender.com
+        sync: false
+      - key: ORG_NAME
+        value: EduFellow Hub
+      - key: ALLOW_SELF_REGISTRATION
+        value: "true"
+      - key: SEED_SAMPLE_EXAM
+        value: "true"
+      - key: DATA_DIR
+        value: /tmp/efh

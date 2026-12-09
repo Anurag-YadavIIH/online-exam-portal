@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · EduFellow Hub Exam Portal</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">EH</div><span>EduFellow Hub · Admin</span></div>
+    <div class="spacer"></div>
+    <span class="who" id="who"></span>
+    <button class="btn sm ghost hidden" id="logoutBtn" style="color:#fff;border-color:rgba(255,255,255,.35)">Log out</button>
+  </header>
+
+  <section id="loginView" class="container narrow hidden">
+    <form class="card" id="loginForm">
+      <h2>Admin login</h2>
+      <label for="aEmail">Email</label><input id="aEmail" type="email" required autocomplete="username">
+      <label for="aPass">Password</label><input id="aPass" type="password" required autocomplete="current-password">
+      <div class="error hidden" id="loginErr"></div>
+      <button class="btn block" style="margin-top:18px">Log in</button>
+    </form>
+  </section>
+
+  <section id="appView" class="container hidden" style="max-width:1240px">
+    <div class="tabs" id="mainTabs">
+      <button data-view="exams" class="on">Exams</button>
+      <button data-view="results">Live &amp; results</button>
+      <button data-view="participants">Participants</button>
+      <button data-view="settings">Settings</button>
+    </div>
+    <div id="view"></div>
+  </section>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

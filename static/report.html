@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam report · EduFellow Hub</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body { background: #e9ecf3; }
+    .sheet { background: #fff; max-width: 210mm; margin: 20px auto; padding: 16mm 14mm; box-shadow: var(--shadow); }
+    .rep-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--gold); padding-bottom: 12px; margin-bottom: 16px; }
+    .rep-head h1 { font-size: 24px; margin: 4px 0; }
+    .rep-org { color: var(--gold); font-weight: 800; letter-spacing: .12em; font-size: 13px; }
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .stat .v { font-size: 20px; }
+    h2 { font-size: 17px; margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+    table.data { font-size: 12.5px; }
+    table.data th { position: static; }
+    .charts { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; align-items: center; }
+    .actions-bar { max-width: 210mm; margin: 16px auto 0; display: flex; gap: 10px; justify-content: flex-end; }
+    .foot { margin-top: 24px; color: var(--muted); font-size: 11px; text-align: center; }
+    @page { size: A4; margin: 12mm; }
+    @media print {
+      body { background: #fff; }
+      .actions-bar { display: none; }
+      .sheet { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+      h2 { break-after: avoid; }
+      tr, .stat { break-inside: avoid; }
+      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions-bar">
+    <a class="btn ghost" href="/admin.html">← Admin</a>
+    <a class="btn secondary" id="xlsxBtn">Download Excel</a>
+    <button class="btn" onclick="window.print()">Save as PDF / Print</button>
+  </div>
+  <div class="sheet" id="sheet"><p class="muted">Loading report…</p></div>
+  <script src="/js/common.js"></script>
+  <script src="/js/report.js"></script>
+</body>
+</html>

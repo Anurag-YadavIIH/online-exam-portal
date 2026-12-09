@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#16205a">
+  <title>Exam · EduFellow Hub</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="exam">
+  <header class="topbar exam-top">
+    <div class="brand desk"><div class="brand-mark">EH</div></div>
+    <div class="title desk" id="examTitle"></div>
+    <div class="spacer desk"></div>
+    <span class="save-state desk" id="saveState"></span>
+    <div class="timer" id="timer"><small data-i18n="time_left"></small><span id="clock">--:--</span></div>
+    <span class="spacer mob"></span>
+    <span id="langSlot"></span>
+    <button type="button" class="pal-btn mob" id="palBtn" aria-label="Questions">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M2 2h4v4H2zM8 2h4v4H8zM14 2h4v4h-4zM2 8h4v4H2zM8 8h4v4H8zM14 8h4v4h-4zM2 14h4v4H2zM8 14h4v4H8zM14 14h4v4h-4z"/></svg>
+      <span id="palCount">0/0</span>
+    </button>
+    <div class="progress"><i id="progressBar"></i></div>
+  </header>
+
+  <main class="exam-layout hidden" id="layout">
+    <section class="card qcard">
+      <div class="watermark" id="watermark"></div>
+      <div class="qhead"><span id="qNum"></span><span class="badge blue hidden" id="markedBadge" data-i18n="marked"></span></div>
+      <div class="qtext" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="qnote hidden" id="qNote" data-i18n="no_english"></div>
+      <div class="last-box hidden" id="lastBox">
+        <p data-i18n="last_note"></p>
+        <button type="button" class="btn danger" id="submitInline" data-i18n="submit"></button>
+      </div>
+      <div class="qnav">
+        <button type="button" class="btn ghost" id="prevBtn"><span class="ico" aria-hidden="true">‹</span><span class="lbl" data-i18n="prev"></span></button>
+        <button type="button" class="btn ghost" id="clearBtn"><span class="ico" aria-hidden="true">✕</span><span class="lbl" data-i18n="clear"></span></button>
+        <button type="button" class="btn secondary" id="markBtn"><span class="ico" aria-hidden="true">★</span><span class="lbl"></span></button>
+        <span class="grow"></span>
+        <button type="button" class="btn" id="nextBtn"><span class="lbl"></span><span class="ico" aria-hidden="true">›</span></button>
+      </div>
+    </section>
+
+    <aside class="side" id="side" aria-label="Questions">
+      <div class="card">
+        <div class="sheet-handle mob"></div>
+        <div class="sheet-head">
+          <div>
+            <div style="font-weight:600" id="candName"></div>
+            <div class="small muted" id="candEmail"></div>
+          </div>
+          <button type="button" class="btn sm ghost mob" id="closeSheet" aria-label="Close">✕</button>
+        </div>
+        <div class="palette" id="palette"></div>
+        <div class="legend">
+          <span class="l-ans" data-i18n="answered"></span><span class="l-not" data-i18n="not_answered"></span>
+          <span class="l-unv" data-i18n="not_visited"></span><span class="l-mark" data-i18n="marked"></span>
+        </div>
+        <div class="counts">
+          <span><span data-i18n="answered"></span>: <b id="cAns">0</b></span>
+          <span><span data-i18n="not_answered"></span>: <b id="cNot">0</b></span>
+        </div>
+        <button type="button" class="btn danger block" style="margin-top:16px" id="submitBtn" data-i18n="submit"></button>
+      </div>
+    </aside>
+  </main>
+  <div class="sheet-back hidden" id="sheetBack"></div>
+
+  <div class="shield hidden" id="shield" aria-live="polite">
+    <div><b data-i18n="shield_title"></b><p data-i18n="shield_body"></p></div>
+  </div>
+
+  <div class="gate hidden" id="gate">
+    <div class="box">
+      <h2 id="gateTitle"></h2>
+      <p id="gateBody" style="opacity:.85"></p>
+      <button type="button" class="btn gold" id="gateBtn" style="font-size:18px;padding:14px 26px;margin-top:10px"></button>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/exam.js"></script>
+</body>
+</html>
